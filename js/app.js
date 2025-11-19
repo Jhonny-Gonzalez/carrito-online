@@ -2,9 +2,13 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. CONFIGURACIÓN ---
-    const API_URL = 'http://52.87.23.14:5500';
-    const WS_URL = 'ws://52.87.23.14:5500/ws';
+    // --- 1. CONFIGURACIÓN ACTUALIZADA ---
+    // Apuntamos al dominio con HTTPS (puerto 443 implícito)
+    const API_URL = 'https://api.carritoiot.online';
+    
+    // IMPORTANTE: WebSocket Seguro (wss://)
+    const WS_URL = 'wss://api.carritoiot.online/ws';
+    
     const CLIENT_ID = 2; 
 
     // (Función de Utilidad para la pausa)
@@ -62,7 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- 3. LÓGICA DE VELOCIDAD ---
-    // (Sin cambios)
     let currentSpeed = SPEED_MAP[speedSlider.value]; 
     speedSlider.addEventListener('input', () => {
         currentSpeed = SPEED_MAP[speedSlider.value];
@@ -70,7 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- 4. LÓGICA DE MOVIMIENTO (HTTP FETCH) ---
-    // (Sin cambios)
     const sendMovement = async (movementId) => {
         const bodyData = {
             id_client: CLIENT_ID,
@@ -98,9 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 5. LÓGICA DE CREAR DEMO (MODIFICADA) ---
-    
-    // (Abrir modal y guardar orden no cambian)
+    // --- 5. LÓGICA DE CREAR DEMO ---
     btnCreateDemoOpen.addEventListener('click', () => {
         demoNameInput.value = '';
         selectedDemoSteps = [];
@@ -119,7 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- ¡LÓGICA DEL BOTÓN "CREATE" MODIFICADA! ---
     btnSaveDemo.addEventListener('click', async () => {
         const sequenceName = demoNameInput.value.trim();
         
@@ -139,11 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         console.log('Enviando nueva secuencia:', bodyData);
-        
-        let errorMessage = null; // Para guardar un error si ocurre
+        let errorMessage = null; 
 
         try {
-            // (Requisito 1) Ejecutar el endpoint /secuencias
             const response = await fetch(`${API_URL}/secuencias`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -154,30 +151,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
             console.log('Respuesta de API (demo creada):', result);
             
-            // Ocultar el modal de creación
             createDemoModal.hide();
-
-            // (Requisito 3) Mostrar el modal de carga
             executingDemoModalLabel.textContent = `Demo "${sequenceName}" creada, ejecutando...`;
             executingDemoModal.show();
             
-            // (Requisito 2) Ejecutar el endpoint /secuencias/ultima/pasos
-            // Esto disparará el nuevo evento 'last_demo_steps' desde la API
             await fetch(`${API_URL}/secuencias/ultima/pasos`);
             
         } catch (error) {
             console.error('Error al crear la secuencia:', error);
-            errorMessage = error.message; // Guardamos el error
-            createDemoModal.hide(); // Asegurarse de cerrar el modal de creación
+            errorMessage = error.message;
+            createDemoModal.hide();
         }
         
-        // (Requisito 3) Esperar 2 segundos
         await sleep(2000);
-        
-        // (Requisito 3) Ocultar el modal de carga
         executingDemoModal.hide();
         
-        // Mostrar error si hubo uno
         if (errorMessage) {
             alert(`Error al crear la secuencia: ${errorMessage}`);
         }
@@ -185,7 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- 6. LÓGICA DE REPETIR DEMO ---
-    // (Esta sección no cambia)
     btnRepeatDemoOpen.addEventListener('click', async () => {
         console.log('Abriendo modal de repetir demo...');
         demoListContainer.innerHTML = '<p class="text-center">Cargando demos...</p>';
@@ -255,16 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // (Botón "Regresar" - sin cambios)
     btnDemoBack.addEventListener('click', () => {
         demoDetailsModal.hide();
         repeatDemoModal.show();
         currentDemoId = null; 
         currentDemoName = null; 
-        console.log('Regresando a la lista de demos. ID y Nombre reseteados.');
     });
 
-    // (Botón "Ejecutar" - sin cambios)
     btnDemoExecute.addEventListener('click', async () => {
         if (!currentDemoId || !currentDemoName) {
             alert('Error: No se ha seleccionado ningún ID o Nombre de demo.');
@@ -300,10 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // --- 7. LÓGICA DE WEBSOCKET (PUSH) (MODIFICADA) ---
+    // --- 7. LÓGICA DE WEBSOCKET (PUSH) ---
     
     function connectWebSocket() {
-        console.log('Iniciando conexión WebSocket...');
+        console.log('Iniciando conexión WebSocket Seguro...');
+        // Se usa la variable WS_URL definida arriba (wss://)
         const socket = new WebSocket(WS_URL);
         socket.onopen = () => {
             console.log('Conectado al servidor WebSocket.');
@@ -318,19 +303,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 dataLog.value = prettyData;
             }
             if (message.event === 'update_movement_history') {
-                console.log('Evento "update_movement_history" recibido (ignorado en el log).');
+                // Ignorado en el log
             }
-            
-            // --- (Requisito 4) ELIMINADO 'new_demo_created' ---
-            // if (message.event === 'new_demo_created') { ... }
-
             if (message.event === 'execute_demo_steps') {
-                console.log('Evento "execute_demo_steps" recibido (ignorado en el log).');
+                // Ignorado en el log
             }
-            
-            // --- (Requisito 4) NUEVO EVENTO (ignorado en el log por ahora) ---
             if (message.event === 'last_demo_steps') {
-                console.log('Evento "last_demo_steps" (demo recién creada) recibido (ignorado en el log).');
+                // Ignorado en el log
             }
         };
 
