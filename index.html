@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Carrito IoT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="nothing-theme">
+
+    <!-- ======== NAVBAR (MODIFICADO) ======== -->
+    <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary-subtle">
+        <div class="container">
+            <a class="navbar-brand" href="#">[ CARRO_IOT ]</a>
+            
+            <!-- ¡CAMBIO! Botón de navegación -->
+            <a href="monitor.html" class="btn btn-nothing btn-sm">
+                Ver Monitor
+            </a>
+            
+        </div>
+    </nav>
+
+    <!-- ======== CONTENIDO PRINCIPAL (Sin cambios) ======== -->
+    <main class="container my-4 my-lg-5">
+        <div class="row g-4">
+
+            <!-- Columna Izquierda (70%) -->
+            <div class="col-lg-8">
+                <div class="panel h-100">
+                    <h2 class="panel-title">Movimientos</h2>
+                    <div id="movement-grid">
+                        <button id="btn-giro-360-izq" class="btn btn-nothing">Giro 360º izquierda</button>
+                        <button id="btn-adelante" class="btn btn-nothing">Adelante</button>
+                        <button id="btn-giro-360-der" class="btn btn-nothing">Giro 360º derecha</button>
+                        <button id="btn-giro-90-izq" class="btn btn-nothing">Giro 90º izquierda</button>
+                        <button id="btn-vuelta-adelante-izq" class="btn btn-nothing">Vuelta adelante izquierda</button>
+                        <button id="btn-detener" class="btn btn-nothing btn-nothing-stop">Detener</button>
+                        <button id="btn-vuelta-adelante-der" class="btn btn-nothing">Vuelta adelante derecha</button>
+                        <button id="btn-giro-90-der" class="btn btn-nothing">Giro 90º derecha</button>
+                        <button id="btn-vuelta-atras-izq" class="btn btn-nothing">Vuelta atrás izquierda</button>
+                        <button id="btn-atras" class="btn btn-nothing">Atrás</button>
+                        <button id="btn-vuelta-atras-der" class="btn btn-nothing">Vuelta atrás derecha</button>
+                    </div>
+                    <hr class="nothing-divider my-4">
+                    <h2 class="panel-title">Velocidad</h2>
+                    <div class="px-md-3">
+                        <label for="speed-slider" class="form-label visually-hidden">Velocidad</label>
+                        <input type="range" class="form-range" min="1" max="3" step="1" value="2" id="speed-slider">
+                        <div class="d-flex justify-content-between mt-2 slider-labels">
+                            <span class="text-start">Baja</span>
+                            <span class="text-center">Media</span>
+                            <span class="text-end">Alta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha (30%) -->
+            <div class="col-lg-4">
+                <div class="panel h-100 d-flex flex-column">
+                    <h2 class="panel-title">Acciones</h2>
+                    <div class="d-grid gap-3">
+                        <button id="btn-create-demo" class="btn btn-nothing">Crear nueva demo</button>
+                        <button id="btn-repeat-demo" class="btn btn-nothing">Repetir demo</button>
+                    </div>
+                    <div class="mt-4 flex-grow-1 d-flex flex-column">
+                        <label for="data-log" class="form-label">Data Log:</label>
+                        <textarea id="data-log" class="form-control nothing-textarea flex-grow-1" rows="10" placeholder="Esperando datos..." readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ======== FOOTER (Sin cambios) ======== -->
+    <footer class="footer-nothing text-center text-muted mt-auto py-3">
+        <div class="container">
+            &copy; 2025 | Diseñado por [Tu Nombre Aquí]
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- (Modales de Crear/Repetir/Detalles/Ejecutar - Sin cambios) -->
+    <!-- MODAL "CREAR DEMO" -->
+    <div class="modal fade" id="createDemoModal" tabindex="-1" aria-labelledby="createDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content nothing-modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title panel-title" id="createDemoModalLabel">Crear Nueva Demo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="demo-name-input" class="form-label">Name:</label>
+                        <input type="text" class="form-control nothing-textarea" id="demo-name-input" placeholder="Mi Secuencia 1">
+                    </div>
+                    <label class="form-label">Movimientos (Seleccionar en orden):</label>
+                    <ul class="list-group nothing-list-group" id="demo-move-list">
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="1" id="move-check-1"><label class="form-check-label" for="move-check-1">Adelante</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="2" id="move-check-2"><label class="form-check-label" for="move-check-2">Atrás</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="3" id="move-check-3"><label class="form-check-label" for="move-check-3">Detener</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="4" id="move-check-4"><label class="form-check-label" for="move-check-4">Vuelta adelante derecha</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="5" id="move-check-5"><label class="form-check-label" for="move-check-5">Vuelta adelante izquierda</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="6" id="move-check-6"><label class="form-check-label" for="move-check-6">Vuelta atrás derecha</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="7" id="move-check-7"><label class="form-check-label" for="move-check-7">Vuelta atrás izquierda</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="8" id="move-check-8"><label class="form-check-label" for="move-check-8">Giro 90º derecha</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="9" id="move-check-9"><label class="form-check-label" for="move-check-9">Giro 90º izquierda</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="10" id="move-check-10"><label class="form-check-label" for="move-check-10">Giro 360º derecha</label></li>
+                        <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" value="11" id="move-check-11"><label class="form-check-label" for="move-check-11">Giro 360º izquierda</label></li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-nothing" id="btn-save-demo">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL "REPETIR DEMO" -->
+    <div class="modal fade" id="repeatDemoModal" tabindex="-1" aria-labelledby="repeatDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content nothing-modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title panel-title" id="repeatDemoModalLabel">Repetir Demo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Demos Guardadas:</label>
+                    <div id="demo-list-container" class="list-group nothing-list-group">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL "DETALLES DE DEMO" -->
+    <div class="modal fade" id="demoDetailsModal" tabindex="-1" aria-labelledby="demoDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content nothing-modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title panel-title" id="demoDetailsModalLabel">Detalles de la Demo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Pasos de la Demo:</label>
+                    <div id="demo-steps-container" class="list-group nothing-list-group">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-demo-back">Regresar</button>
+                    <button type="button" class="btn btn-nothing" id="btn-demo-execute">Ejecutar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE "EJECUTANDO" -->
+    <div class="modal fade" id="executingDemoModal" tabindex="-1" aria-labelledby="executingDemoModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content nothing-modal-content">
+                <div class="modal-body text-center p-4">
+                    <h5 class="panel-title" id="executingDemoModalLabel">Ejecutando...</h5>
+                    <div class="spinner-border text-light mt-3" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
