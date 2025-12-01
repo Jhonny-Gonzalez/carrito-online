@@ -17,85 +17,82 @@
     <!-- Nuestros estilos personalizados -->
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="nothing-theme">
+<body class="nothing-theme monitor-page">
 
-    <!-- ======== NAVBAR (NUEVA) ======== -->
-    <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary-subtle">
-        <div class="container">
-            <a class="navbar-brand" href="#">[ MONITOR_IOT ]</a>
-            
-            <!-- ¡CAMBIO! Botón de navegación -->
-            <a href="index.html" class="btn btn-nothing btn-sm">
-                Ir al Control
+    <!-- ======== NAVBAR (COMPACTA) ======== -->
+    <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary-subtle py-2">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand fs-6" href="#">[ MONITOR_IOT ]</a>
+            <a href="index.html" class="btn btn-nothing btn-sm py-1">
+                ← Control
             </a>
-            
         </div>
     </nav>
 
     <!-- ======== CONTENIDO PRINCIPAL ======== -->
-    <main class="container my-4 my-lg-5">
+    <main class="container-fluid px-3 py-2">
         
         <!-- Fila 1 (3 recuadros) -->
-        <div class="row g-4 mb-4">
+        <div class="row g-2 mb-2">
             
             <!-- Último Movimiento -->
-            <div class="col-lg-4">
-                <div class="panel h-100 d-flex flex-column">
-                    <h2 class="panel-title">Último Movimiento</h2>
-                    <textarea id="log-last-move" class="form-control nothing-textarea monitor-textarea flex-grow-1" placeholder="Esperando evento..." readonly></textarea>
+            <div class="col-lg-4 col-md-6">
+                <div class="panel h-100 d-flex flex-column p-2">
+                    <h2 class="panel-title fs-6 mb-1">Último Movimiento</h2>
+                    <textarea id="log-last-move" class="form-control nothing-textarea monitor-textarea flex-grow-1 fs-6" placeholder="Esperando evento..." readonly></textarea>
                 </div>
             </div>
             
             <!-- Últimos 10 Movimientos -->
-            <div class="col-lg-4">
-                <div class="panel h-100 d-flex flex-column">
-                    <h2 class="panel-title">Últimos 10 Movimientos</h2>
-                    <textarea id="log-last-10-moves" class="form-control nothing-textarea monitor-textarea flex-grow-1" placeholder="Esperando evento..." readonly></textarea>
+            <div class="col-lg-4 col-md-6">
+                <div class="panel h-100 d-flex flex-column p-2">
+                    <h2 class="panel-title fs-6 mb-1">Últimos 10 Movimientos</h2>
+                    <textarea id="log-last-10-moves" class="form-control nothing-textarea monitor-textarea flex-grow-1 fs-6" placeholder="Esperando evento..." readonly></textarea>
                 </div>
             </div>
 
             <!-- Últimas 20 Demos -->
-            <div class="col-lg-4">
-                <div class="panel h-100 d-flex flex-column">
-                    <h2 class="panel-title">Últimas 20 Demos</h2>
-                    <textarea id="log-last-20-demos" class="form-control nothing-textarea monitor-textarea flex-grow-1" placeholder="Esperando evento..." readonly></textarea>
+            <div class="col-lg-4 col-md-12">
+                <div class="panel h-100 d-flex flex-column p-2">
+                    <h2 class="panel-title fs-6 mb-1">Últimas 20 Demos</h2>
+                    <textarea id="log-last-20-demos" class="form-control nothing-textarea monitor-textarea flex-grow-1 fs-6" placeholder="Esperando evento..." readonly></textarea>
                 </div>
             </div>
         </div>
 
         <!-- Fila 2 (2 recuadros) -->
-        <div class="row g-4">
+        <div class="row g-2">
             
             <!-- Último Obstáculo -->
-            <div class="col-lg-6">
-                <div class="panel h-100 d-flex flex-column">
-                    <h2 class="panel-title">Último Obstáculo</h2>
-                    <textarea id="log-last-obstacle" class="form-control nothing-textarea monitor-textarea flex-grow-1" placeholder="(Vacío por ahora...)" readonly></textarea>
+            <div class="col-lg-6 col-md-6">
+                <div class="panel h-100 d-flex flex-column p-2">
+                    <h2 class="panel-title fs-6 mb-1">Último Obstáculo</h2>
+                    <textarea id="log-last-obstacle" class="form-control nothing-textarea monitor-textarea flex-grow-1 fs-6" placeholder="(Vacío por ahora...)" readonly></textarea>
                 </div>
             </div>
 
             <!-- Últimos 10 Obstáculos -->
-            <div class="col-lg-6">
-                <div class="panel h-100 d-flex flex-column">
-                    <h2 class="panel-title">Últimos 10 Obstáculos</h2>
-                    <textarea id="log-last-10-obstacles" class="form-control nothing-textarea monitor-textarea flex-grow-1" placeholder="(Vacío por ahora...)" readonly></textarea>
+            <div class="col-lg-6 col-md-6">
+                <div class="panel h-100 d-flex flex-column p-2">
+                    <h2 class="panel-title fs-6 mb-1">Últimos 10 Obstáculos</h2>
+                    <textarea id="log-last-10-obstacles" class="form-control nothing-textarea monitor-textarea flex-grow-1 fs-6" placeholder="(Vacío por ahora...)" readonly></textarea>
                 </div>
             </div>
         </div>
 
     </main>
 
-    <!-- ======== FOOTER ======== -->
-    <footer class="footer-nothing text-center text-muted mt-auto py-3">
-        <div class="container">
-            &copy; 2025 | Diseñado por [Tu Nombre Aquí]
+    <!-- ======== FOOTER (COMPACTO) ======== -->
+    <footer class="footer-nothing text-center text-muted py-2">
+        <div class="container-fluid px-3">
+            <small>&copy; 2025 | Diseñado por [Jhonny Gonzalez]</small>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- ¡NUEVO! Script del Monitor -->
+    <!-- Script del Monitor -->
     <script src="js/monitor.js"></script>
     
 </body>
