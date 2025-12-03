@@ -1,25 +1,42 @@
-/* css/style.css */
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
 
 :root {
     --nothing-bg: #000000;
-    --nothing-panel-bg: #1a1a1a;
+    --nothing-panel-bg: #111111;
     --nothing-text: #FFFFFF;
     --nothing-border: #333333;
-    --nothing-accent-red: #f84444;
+    --nothing-accent-red: #d82c2c;
 }
 
+/* --- Base & Layout --- */
 body.nothing-theme {
     background-color: var(--nothing-bg);
     color: var(--nothing-text);
     font-family: 'DotGothic16', monospace;
+    /* Fija la altura a la pantalla y evita scroll en PC */
+    height: 100vh; 
+    overflow: hidden; 
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
 }
 
+/* Layout por defecto (para Index) */
 main {
-    flex-grow: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+    padding: 10px 20px;
+}
+
+/* --- LAYOUT ESPECÍFICO DEL MONITOR (La Solución) --- */
+/* Solo en el monitor usamos Grid para dividir exactamente en 2 filas */
+body.monitor-page main {
+    display: grid;
+    /* Crea 2 filas iguales. minmax(0, 1fr) OBLIGA a encogerse si no cabe */
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 15px;
 }
 
 /* --- Paneles --- */
@@ -27,21 +44,27 @@ main {
     background-color: var(--nothing-panel-bg);
     border: 1px solid var(--nothing-border);
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1rem;
+    height: 100%; /* Llenar celda del grid/flex */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden; 
 }
 
 .panel-title {
     font-family: 'DotGothic16', monospace;
     text-transform: uppercase;
-    letter-spacing: 2px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 2rem;
     color: var(--nothing-text);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    flex-shrink: 0;
 }
 
-/* --- Navbar y Footer --- */
-.navbar-brand, .navbar-text {
+/* --- Navbar & Footer --- */
+.navbar-brand, .navbar-text, .nav-link {
     font-family: 'DotGothic16', monospace;
     text-transform: uppercase;
     color: var(--nothing-text);
@@ -49,219 +72,152 @@ main {
 .footer-nothing {
     border-top: 1px solid var(--nothing-border);
     background-color: #050505;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    flex-shrink: 0;
 }
 
-/* --- Botones Estilo Nothing --- */
+/* --- Botones --- */
 .btn-nothing {
     font-family: 'DotGothic16', monospace;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    background-color: transparent;
+    background-color: rgba(255,255,255,0.05);
     color: var(--nothing-text);
-    border: 2px solid var(--nothing-border);
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    transition: all 0.2s ease-in-out;
+    border: 1px solid var(--nothing-border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    white-space: nowrap; 
+    overflow: hidden;
 }
-
-.btn-nothing:hover,
-.btn-nothing:focus {
+.btn-nothing:hover {
     background-color: var(--nothing-text);
     color: var(--nothing-bg);
-    border-color: var(--nothing-text);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
-
 .btn-nothing-stop {
     border-color: var(--nothing-accent-red);
     color: var(--nothing-accent-red);
 }
-
-.btn-nothing-stop:hover,
-.btn-nothing-stop:focus {
+.btn-nothing-stop:hover {
     background-color: var(--nothing-accent-red);
     color: var(--nothing-bg);
-    border-color: var(--nothing-accent-red);
-    box-shadow: 0 0 10px rgba(248, 68, 68, 0.5);
+    box-shadow: 0 0 15px rgba(216, 44, 44, 0.4);
 }
 
-/* --- Textarea --- */
-.nothing-textarea {
-    background-color: #050505;
-    border: 1px solid var(--nothing-border);
-    color: var(--nothing-text);
-    font-family: 'DotGothic16', monospace;
-    font-size: 0.9rem;
-}
-.nothing-textarea:focus {
-    background-color: #000;
-    color: var(--nothing-text);
-    border-color: var(--nothing-text);
-    box-shadow: none;
+/* --- Grid de Control (Tamaño Equilibrado) --- */
+.grid-container-wrapper {
+    flex-grow: 1; 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    min-height: 0;
+    padding: 5px;
 }
 
-/* ======== REJILLA DE MOVIMIENTOS (CSS GRID) ======== */
 #movement-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    
     width: 100%;
-    max-width: 750px; 
-    margin: 0 auto;
+    max-width: 600px; /* Tamaño medio */
+    max-height: 60vh; 
+    aspect-ratio: 5/3; 
 }
 
-/* Posicionamiento */
-#btn-giro-360-izq { grid-column: 1 / 2; grid-row: 1; }
-#btn-adelante    { grid-column: 3 / 4; grid-row: 1; }
-#btn-giro-360-der { grid-column: 5 / 6; grid-row: 1; }
-#btn-giro-90-izq         { grid-column: 1 / 2; grid-row: 2; }
-#btn-vuelta-adelante-izq { grid-column: 2 / 3; grid-row: 2; }
-#btn-detener             { grid-column: 3 / 4; grid-row: 2; }
-#btn-vuelta-adelante-der { grid-column: 4 / 5; grid-row: 2; }
-#btn-giro-90-der         { grid-column: 5 / 6; grid-row: 2; }
-#btn-vuelta-atras-izq { grid-column: 2 / 3; grid-row: 3; }
-#btn-atras            { grid-column: 3 / 4; grid-row: 3; }
-#btn-vuelta-atras-der { grid-column: 4 / 5; grid-row: 3; }
-
-
-/* ======== ESTILOS DE VELOCIDAD ======== */
-
-.nothing-divider {
-    border-top: 1px solid var(--nothing-border);
-    opacity: 0.5;
+#movement-grid .btn {
+    width: 100%;
+    height: 100%;
+    font-size: 0.95rem; 
+    letter-spacing: 0.5px;
 }
 
-.slider-labels {
+/* Posiciones */
+#btn-giro-360-izq { grid-column: 1; grid-row: 1; }
+#btn-adelante { grid-column: 3; grid-row: 1; }
+#btn-giro-360-der { grid-column: 5; grid-row: 1; }
+#btn-giro-90-izq { grid-column: 1; grid-row: 2; }
+#btn-vuelta-adelante-izq { grid-column: 2; grid-row: 2; }
+#btn-detener { grid-column: 3; grid-row: 2; z-index: 5; }
+#btn-vuelta-adelante-der { grid-column: 4; grid-row: 2; }
+#btn-giro-90-der { grid-column: 5; grid-row: 2; }
+#btn-vuelta-atras-izq { grid-column: 2; grid-row: 3; }
+#btn-atras { grid-column: 3; grid-row: 3; }
+#btn-vuelta-atras-der { grid-column: 4; grid-row: 3; }
+
+/* --- Textareas --- */
+.nothing-textarea {
+    background-color: #080808;
+    border: 1px solid var(--nothing-border);
+    color: #ccc;
     font-family: 'DotGothic16', monospace;
-    font-size: 0.9rem;
-    color: var(--nothing-border); 
-}
-.slider-labels span {
-    width: 33.3%; 
-}
-
-/* ... (Estilos del .form-range se mantienen igual) ... */
-.form-range {
+    font-size: 0.85rem;
+    resize: none;
+    flex-grow: 1; /* Ocupa espacio disponible */
+    min-height: 0; /* PERMITE ENCOGERSE */
     width: 100%;
 }
-.form-range::-webkit-slider-thumb {
-    background: var(--nothing-text);
-    border: 2px solid var(--nothing-bg);
-    border-radius: 50%;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: -0.5rem;
-    transition: transform 0.2s ease;
-    cursor: pointer;
-}
-.form-range::-moz-range-thumb {
-    background: var(--nothing-text);
-    border: 2px solid var(--nothing-bg);
-    border-radius: 50%;
-    width: 1.25rem;
-    height: 1.25rem;
-    cursor: pointer;
-}
-.form-range:focus::-webkit-slider-thumb {
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-}
-.form-range:active::-webkit-slider-thumb {
-    transform: scale(1.2);
-}
-.form-range::-webkit-slider-runnable-track {
+
+/* --- Monitor Rows --- */
+.monitor-row {
     width: 100%;
-    height: 0.25rem;
-    background: var(--nothing-border);
-    border-radius: 1rem;
-}
-.form-range::-moz-range-track {
-    width: 100%;
-    height: 0.25rem;
-    background: var(--nothing-border);
-    border-radius: 1rem;
+    height: 100%; /* Llenar la celda del Grid */
 }
 
-
-/* ======== ESTILOS PARA LOS MODALES ======== */
-
+/* --- Modales --- */
 .nothing-modal-content {
     background-color: var(--nothing-panel-bg);
     border: 1px solid var(--nothing-border);
-    border-radius: 12px;
 }
-.nothing-modal-content .modal-header {
-    border-bottom: 1px solid var(--nothing-border);
-}
-.nothing-modal-content .modal-footer {
-    border-top: 1px solid var(--nothing-border);
-}
-.nothing-modal-content .btn-close {
-    filter: invert(1) grayscale(100) brightness(200%);
-}
-
 .nothing-list-group .list-group-item {
-    background-color: var(--nothing-panel-bg);
-    border: 1px solid var(--nothing-border);
+    background-color: transparent;
     color: var(--nothing-text);
-    font-family: 'DotGothic16', monospace;
-}
-.nothing-list-group .form-check-input:checked {
-    background-color: var(--nothing-accent-red);
-    border-color: var(--nothing-accent-red);
+    border-color: var(--nothing-border);
 }
 
-.demo-card {
-    background-color: #0f0f0f;
-    border: 1px solid var(--nothing-border);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.demo-card-info {
-    font-size: 0.9rem;
-}
-.demo-card-info strong {
-    font-size: 1.1rem;
-    color: var(--nothing-text);
-}
-.demo-card-info span {
-    color: #888;
-    display: block;
-}
+/* ======== MÓVIL Y PANTALLAS BAJAS ======== */
+@media (max-width: 991px), (max-height: 650px) {
+    body.nothing-theme {
+        height: auto;
+        overflow-y: auto;
+        display: block;
+    }
+    
+    /* Reseteamos el Grid del Monitor para volver a Flex normal */
+    main, body.monitor-page main {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+        gap: 1rem;
+        padding: 1rem;
+    }
 
-/* --- (NUEVO) Estilo para el spinner de carga --- */
-.spinner-border.text-light {
-    color: var(--nothing-text) !important;
-}
-
-/* ======== ESTILOS PÁGINA MONITOR ======== */
-.monitor-textarea {
-    height: 300px; /* Dales una altura fija */
-    font-size: 0.8rem; /* Letra más pequeña para que quepa el JSON */
-    /* Hereda el resto de estilos de .nothing-textarea */
-}
-
-
-/* ======== RESPONSIVE (MÓVIL) ======== */
-@media (max-width: 576px) {
     #movement-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-rows: repeat(4, auto);
+        max-width: 100%;
+        max-height: none;
+        aspect-ratio: auto;
     }
-    #btn-giro-360-izq { grid-column: 1 / 2; grid-row: 1; }
-    #btn-adelante     { grid-column: 2 / 3; grid-row: 1; }
-    #btn-giro-360-der { grid-column: 3 / 4; grid-row: 1; }
-    #btn-giro-90-izq  { grid-column: 1 / 2; grid-row: 2; }
-    #btn-detener      { grid-column: 2 / 3; grid-row: 2; }
-    #btn-giro-90-der  { grid-column: 3 / 4; grid-row: 2; }
-    #btn-vuelta-adelante-izq { grid-column: 1 / 2; grid-row: 3; }
-    #btn-atras               { grid-column: 2 / 3; grid-row: 3; }
-    #btn-vuelta-adelante-der { grid-column: 3 / 4; grid-row: 3; }
-    #btn-vuelta-atras-izq { grid-column: 1 / 2; grid-row: 4; }
-    #btn-vuelta-atras-der { grid-column: 3 / 4; grid-row: 4; }
+    
+    /* Re-mapa móvil */
+    #btn-giro-360-izq { grid-column: 1; grid-row: 1; }
+    #btn-adelante { grid-column: 2; grid-row: 1; }
+    #btn-giro-360-der { grid-column: 3; grid-row: 1; }
+    #btn-vuelta-adelante-izq { grid-column: 1; grid-row: 2; }
+    #btn-detener { grid-column: 2; grid-row: 2; }
+    #btn-vuelta-adelante-der { grid-column: 3; grid-row: 2; }
+    #btn-vuelta-atras-izq { grid-column: 1; grid-row: 3; }
+    #btn-atras { grid-column: 2; grid-row: 3; }
+    #btn-vuelta-atras-der { grid-column: 3; grid-row: 3; }
+    #btn-giro-90-izq { grid-column: 1; grid-row: 4; }
+    #btn-giro-90-der { grid-column: 3; grid-row: 4; }
+    
+    .panel { min-height: 250px; }
+    .nothing-textarea { min-height: 150px; }
 }
